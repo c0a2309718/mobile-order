@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>注文</title>
+</head>
+<body>
+  <h1>注文画面（テーブル <span th:text="${table}"></span>）</h1>
+
+  <form method="post" action="/order">
+    <input type="hidden" name="table" th:value="${table}" />
+
+    <table border="1" cellpadding="6">
+      <tr>
+        <th>商品</th>
+        <th>カテゴリ</th>
+        <th>価格</th>
+        <th>数量</th>
+      </tr>
+
+      <tr th:each="m, stat : ${menus}">
+        <td th:text="${m.name}"></td>
+        <td th:text="${m.category}"></td>
+        <td><span th:text="${m.price}"></span>円</td>
+        <td>
+          <!-- qty をメニュー数だけ送る（順番で紐づける簡易版） -->
+          <input type="number" name="qty" min="0" value="0" style="width:70px" />
+        </td>
+      </tr>
+    </table>
+
+    <p>
+      <button type="submit">注文する</button>
+    </p>
+  </form>
+
+  <p><a href="/">戻る</a></p>
+</body>
+</html>
